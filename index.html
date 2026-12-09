@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="id"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Animasi Bilangan Bulat</title>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#ffeaf3;--fg:#6b1d45;--panel:#fff;--ac:#ff5fa2;--mut:#9a5877;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#2a1220;--fg:#ffe3f0;--panel:#3d1b2f;--mut:#e0a8c4}}
+:root[data-theme="dark"]{--bg:#2a1220;--fg:#ffe3f0;--panel:#3d1b2f;--mut:#e0a8c4}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:'Baloo 2','Trebuchet MS',sans-serif}
+main{max-width:960px;margin:0 auto;padding:14px}
+h1{font-size:clamp(16px,3.2vw,24px);margin:4px 0 10px}
+#stage{position:relative;aspect-ratio:16/9;border-radius:16px;overflow:hidden;box-shadow:0 6px 24px #ff5fa255;background:#fff0f6;container-type:inline-size}
+#sc,#sc svg{width:100%;height:100%;display:block}
+#sc svg{animation:fi .5s ease}
+@keyframes fi{from{opacity:0}to{opacity:1}}
+@keyframes hop{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+svg text{font-family:'Baloo 2','Trebuchet MS',sans-serif}
+.r{opacity:0;transform:translateY(12px);transition:opacity .5s ease,transform .5s ease;transform-box:fill-box;transform-origin:center}
+.r.on{opacity:1;transform:none}
+.hp{animation:hop 1.2s ease-in-out infinite;transform-box:fill-box}
+#sub{position:absolute;left:0;right:0;bottom:0;padding:1.5cqw 3cqw;background:#d6336c;color:#fff;font-size:2.6cqw;line-height:1.35;min-height:9.6cqw;display:flex;align-items:center;justify-content:center;text-align:center}
+#go{position:absolute;inset:0;margin:auto;width:max-content;height:max-content;font:700 clamp(18px,4vw,28px) 'Baloo 2',sans-serif;padding:.5em 1.3em;border:3px solid #6b1d45;border-radius:999px;background:#ff8fc0;color:#6b1d45;cursor:pointer;box-shadow:4px 4px 0 #6b1d45}
+nav{display:flex;align-items:center;gap:10px;margin-top:12px}
+nav button,#dots button{border:0;cursor:pointer;font:inherit}
+nav button{width:44px;height:44px;border-radius:50%;background:var(--panel);color:var(--fg);font-size:18px}
+#pp{background:var(--ac);color:#fff}
+#bar{flex:1;height:10px;border-radius:9px;background:var(--panel);overflow:hidden}
+#bar i{display:block;height:100%;width:0;background:var(--ac)}
+#lab{font-size:14px;min-width:8em;text-align:right;color:var(--mut)}
+#dots{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px;justify-content:center}
+#dots button{width:32px;height:32px;border-radius:9px;background:var(--panel);color:var(--fg);font-size:13px}
+#dots .on{background:var(--ac);color:#fff}
+#note{font-size:13px;color:var(--mut);text-align:center;margin-top:8px}
+@media (prefers-reduced-motion:reduce){.r{transition:none}#sc svg{animation:none}.hp{animation:none}}
+</style></head><body><main>
+<h1>🐸 Bilangan Bulat bersama Kodi si Katak</h1>
+<div id="stage"><div id="sc"></div><div id="sub"></div><button id="go">▶ Mulai Belajar</button></div>
+<nav><button id="pv" aria-label="Sebelumnya">⏮</button><button id="pp" aria-label="Putar/Jeda">▶</button><button id="nx" aria-label="Berikutnya">⏭</button><div id="bar"><i></i></div><span id="lab"></span></nav>
+<div id="dots"></div>
+<p id="note">🔊 Narasi memakai suara perempuan bawaan browser (bahasa Indonesia). Jika tidak ada suara, animasi tetap berjalan dengan subtitle.</p>
+</main>
+<script>
+const X=[
+"Assalamualaikum teman-teman. Perkenalkan, saya Hilyaturrahmah, dengan NIM 2423280007. Video pembelajaran ini saya buat untuk mata kuliah Media Pembelajaran Berbasis IT. Nah, sekarang yuk kita mulai belajar materi bilangan bulat bersama Kodi!",
+"Halo teman-teman! Aku Kodi si katak. Hari ini kita belajar bilangan bulat. Nanti aku akan melompat di garis bilangan sambil mengenalkan pengertian, jenis, dan unsur-unsurnya. Ada kuis seru di akhir, jadi simak sampai selesai ya!",
+"Apa itu bilangan bulat? Bilangan bulat adalah bilangan utuh, tanpa pecahan dan tanpa koma. Contohnya minus tiga, nol, dan tujuh. Sedangkan setengah dan nol koma lima bukan bilangan bulat, karena masih berupa pecahan atau desimal.",
+"Sekarang lihat garis bilangan. Nol ada di tengah. Kalau aku lompat ke kanan, bilangannya makin besar. Aku lompat tiga langkah ke kanan, sampai di tiga. Kalau aku lompat ke kiri, bilangannya makin kecil. Dari nol, dua langkah ke kiri, sampai di minus dua.",
+"Bilangan bulat terdiri dari tiga jenis unsur. Pertama, bilangan bulat positif. Kedua, nol. Ketiga, bilangan bulat negatif. Yuk, kita kenalan satu per satu!",
+"Pertama, bilangan bulat positif, yaitu satu, dua, tiga, dan seterusnya. Letaknya di sebelah kanan nol. Bilangan ini juga disebut bilangan asli. Contohnya, uang jajan di dompet: lima ribu rupiah, berarti positif lima ribu. Senangnya!",
+"Kedua, nol. Nol itu spesial. Nol bukan positif dan bukan negatif. Nol adalah titik pusat di garis bilangan, yang memisahkan bilangan positif dan negatif. Piring kosong berarti jumlah donatnya nol. Nol juga termasuk bilangan bulat, lho!",
+"Ketiga, bilangan bulat negatif, yaitu minus satu, minus dua, minus tiga, dan seterusnya. Letaknya di sebelah kiri nol, dan semuanya lebih kecil dari nol. Brr, dingin! Contohnya suhu minus lima derajat, atau utang lima ribu rupiah.",
+"Di kehidupan sehari-hari, bilangan negatif ada di mana-mana. Suhu di kutub bisa minus lima derajat Celsius. Lantai basement parkir ditulis minus satu. Utang lima ribu rupiah ditulis minus lima ribu. Dan menyelam sedalam tiga meter, ditulis minus tiga meter.",
+"Sekarang, lawan bilangan. Setiap bilangan bulat punya lawan, yaitu bilangan dengan jarak yang sama dari nol, tetapi di sisi berlawanan. Lawan dari tiga adalah minus tiga. Lawan dari minus empat adalah empat. Dan lawan dari nol adalah nol sendiri.",
+"Bagaimana membandingkan bilangan bulat? Gampang! Semakin ke kanan di garis bilangan, semakin besar. Jadi minus lima lebih kecil dari minus dua, minus dua lebih kecil dari nol, dan nol lebih kecil dari empat. Ingat, minus satu lebih besar dari minus sembilan!",
+"Bilangan bulat ditulis sebagai himpunan Z, yaitu titik-titik, minus tiga, minus dua, minus satu, nol, satu, dua, tiga, titik-titik. Bilangan asli ada di dalam bilangan cacah, dan bilangan cacah ada di dalam bilangan bulat.",
+"Waktunya kuis! Satu, bilangan minus tujuh termasuk jenis apa? Jawabannya bilangan bulat negatif. Dua, mana yang lebih besar, minus tiga atau minus delapan? Jawabannya minus tiga. Tiga, lawan dari sembilan adalah? Jawabannya minus sembilan.",
+"Kesimpulan. Bilangan bulat adalah bilangan utuh tanpa pecahan. Unsurnya ada tiga: positif, nol, dan negatif. Semakin ke kanan semakin besar. Hebat, kalian sudah pintar! Terima kasih, sampai jumpa. Dadah dari Kodi!"
+];
+const N=X.length,D=X.map(t=>Math.max(7.5,t.length/14+1.3)),TOT=D.reduce((a,b)=>a+b);
+const INK='#6b1d45',MU='fill="#9a5877" font-weight="500"';
+const PAL=['#ff9ec7','#d9a7ff','#ff6fa8','#ffc2dc','#f08be0','#ff8a9a'],TN=['#ffd6e8','#ecd3ff','#ffc4dd','#ffe3ef','#f9cdf2','#ffcfd6'];
+const T=(x,y,s,t,o='')=>`<text x="${x}" y="${y}" font-size="${s}" ${o} font-weight="700" text-anchor="middle" fill="${INK}">${t}</text>`;
+const R=(a,h)=>`<g class="r" data-at="${a}">${h}</g>`;
+const C=(x,y,w,h,c,L)=>{let yy=y+h/2-L.reduce((s,l)=>s+l[1]*1.3,0)/2;return `<rect x="${x+4}" y="${y+4}" width="${w}" height="${h}" rx="16" fill="${INK}"/><rect x="${x}" y="${y}" width="${w}" height="${h}" rx="16" fill="${c}" stroke="${INK}" stroke-width="2.5"/>`+L.map(l=>{yy+=l[1]*1.3;return T(x+w/2,yy-l[1]*.3,l[1],l[0],l[2]||'')}).join('')};
+const H=t=>T(40,70,28,t,'text-anchor="start"');
+const BG=`<defs><pattern id="g" width="25" height="25" patternUnits="userSpaceOnUse"><path d="M25 0H0V25" fill="none" stroke="#ffd6e8" stroke-width="1"/></pattern></defs><rect width="800" height="450" fill="#fff0f6"/><rect width="800" height="450" fill="url(#g)"/>`;
+const px=n=>400+n*65;
+const NL=()=>`<rect x="50" y="262" width="700" height="8" rx="4" fill="#f5c2da"/>`+[-5,-4,-3,-2,-1,0,1,2,3,4,5].map(n=>`<circle cx="${px(n)}" cy="266" r="${n?6:11}" fill="${n<0?PAL[5]:n>0?PAL[2]:PAL[0]}" stroke="${INK}" stroke-width="2"/>`+T(px(n),300,n?18:22,(n<0?'−':'')+Math.abs(n))).join('');
+const FR=(n,y=250,s=44)=>`<g class="hp">${T(px(n),y,s,'🐸')}</g>`;
+const ARC=(a,b,c)=>`<path d="M${px(a)} 232 Q${(px(a)+px(b))/2} 160 ${px(b)} 232" fill="none" stroke="${c}" stroke-width="4" stroke-dasharray="8 6"/>`;
+const SC=[
+{t:'Perkenalan',h:()=>H('Perkenalan')+R(.1,T(140,240,110,'🐸'))+R(.2,C(260,92,500,66,PAL[0],[['👩‍🎓 Hilyaturrahmah',28]]))+R(.38,C(260,172,500,60,TN[1],[['NIM 2423280007',24]]))+R(.56,C(260,246,500,90,PAL[1],[['📚 Mata Kuliah',17,MU],['Media Pembelajaran Berbasis IT',24]]))+R(.85,T(400,358,20,'Yuk, mulai belajar bilangan bulat! 🎀'))},
+{t:'Selamat datang',h:()=>H('Video Pembelajaran Bilangan Bulat')+R(.1,T(150,230,110,'🐸'))+R(.25,C(250,120,500,70,TN[3],[['Hai, aku Kodi! 👋',28]]))+[-3,0,7,-8,5].map((n,i)=>R(.4+i*.08,C(260+i*100,215,84,60,PAL[i],[[(n<0?'−':'')+Math.abs(n),30]]))).join('')+R(.88,T(500,330,20,'🎯 Ada kuis seru di akhir!'))},
+{t:'Pengertian',h:()=>H('Apa itu Bilangan Bulat?')+R(.1,C(40,95,720,56,PAL[0],[['Bilangan utuh, tanpa pecahan & tanpa koma',22]]))+R(.3,T(220,190,22,'✅ Bilangan bulat'))+[-3,0,7].map((n,i)=>R(.38+i*.07,C(80+i*125,205,105,70,TN[3],[[(n<0?'−':'')+Math.abs(n),32]]))).join('')+R(.62,T(600,190,22,'❌ Bukan bilangan bulat'))+['½','0,5'].map((n,i)=>R(.7+i*.07,C(520+i*125,205,105,70,TN[5],[[n,32]]))).join('')+R(.9,T(400,330,20,'Setengah itu pecahan, nol koma lima itu desimal 🙅'))},
+{t:'Garis bilangan',h:()=>H('Kodi melompat di garis bilangan')+NL()+R(.12,FR(0))+R(.3,ARC(0,3,PAL[2])+T(px(1.5),165,18,'+3 ke kanan ➜'))+R(.4,FR(3))+R(.6,ARC(0,-2,PAL[5])+T(px(-1),165,18,'⬅ 2 ke kiri'))+R(.68,FR(-2))+R(.88,T(400,350,20,'Kanan makin besar · Kiri makin kecil'))},
+{t:'Tiga jenis unsur',h:()=>H('Tiga jenis unsur bilangan bulat')+[['☀️','Positif','1, 2, 3, …',TN[2]],['🍩','Nol','0',TN[0]],['❄️','Negatif','−1, −2, −3, …',TN[5]]].map((c,i)=>R(.25+i*.2,C(40+i*250,115,220,200,c[3],[[c[0],56],[c[1],26],[c[2],20,MU]]))).join('')+R(.9,T(400,355,20,'Yuk kenalan satu per satu! 🐸'))},
+{t:'Bilangan positif',h:()=>H('☀️ Bilangan Bulat Positif')+NL()+R(.15,[1,2,3,4,5].map(n=>`<circle cx="${px(n)}" cy="266" r="15" fill="none" stroke="${PAL[2]}" stroke-width="5"/>`).join('')+T(px(3),180,22,'1, 2, 3, … ➜ di kanan nol'))+R(.4,C(40,85,300,50,PAL[2],[['Disebut juga bilangan asli',20]]))+R(.65,C(100,325,600,50,TN[2],[['💰 Uang jajan Rp5.000 = +5.000 😆',20]]))+R(.5,T(px(4),230,40,'🐸'))},
+{t:'Bilangan nol',h:()=>H('🍩 Bilangan Nol')+NL()+R(.15,`<circle cx="${px(0)}" cy="266" r="20" fill="none" stroke="${PAL[0]}" stroke-width="6"/>`+T(px(0),166,22,'titik pusat')+T(px(0),205,40,'⬇️'))+R(.35,C(40,85,720,50,PAL[0],[['Bukan positif, bukan negatif, tapi tetap bilangan bulat!',20]]))+R(.65,C(100,325,600,50,TN[0],[['🍽️ Piring kosong = 0 donat 😢',20]]))},
+{t:'Bilangan negatif',h:()=>H('❄️ Bilangan Bulat Negatif')+NL()+R(.15,[-1,-2,-3,-4,-5].map(n=>`<circle cx="${px(n)}" cy="266" r="15" fill="none" stroke="${PAL[5]}" stroke-width="5"/>`).join('')+T(px(-3),180,22,'… −3, −2, −1 ➜ di kiri nol'))+R(.4,C(430,85,330,50,PAL[5],[['Semuanya lebih kecil dari nol',17]]))+R(.5,T(px(-4),230,40,'🥶'))+R(.65,C(100,325,600,50,TN[5],[['🌡️ −5 derajat · 💸 utang Rp5.000 = −5.000',20]]))},
+{t:'Contoh nyata',h:()=>H('Bilangan negatif di sekitar kita')+[['🌡️','Suhu kutub','−5 °C'],['🛗','Basement parkir','Lantai −1'],['💸','Utang Rp5.000','−5.000'],['🤿','Menyelam 3 m','−3 m']].map((c,i)=>R(.2+i*.17,C(25+i*190,110,170,210,TN[i],[[c[0],54],[c[1],17],[c[2],26]]))).join('')+R(.9,T(400,355,20,'Negatif artinya di bawah / kurang dari nol'))},
+{t:'Lawan bilangan',h:()=>H('Lawan Bilangan = bayangan cermin')+NL()+R(.15,`<line x1="${px(0)}" y1="150" x2="${px(0)}" y2="262" stroke="${INK}" stroke-width="3" stroke-dasharray="6 5"/>`+T(px(0),140,18,'🪞 cermin'))+[1,2,3,4].map((n,i)=>R(.25+i*.12,ARC(-n,n,PAL[i]).replace(/Q[^ ]+ 160/,`Q${px(0)} ${215-n*28}`))).join('')+R(.8,C(60,325,680,50,PAL[3],[['Lawan 3 = −3 · Lawan −4 = 4 · Lawan 0 = 0',21]]))},
+{t:'Membandingkan',h:()=>H('Membandingkan bilangan bulat')+[-5,-2,0,4].map((n,i)=>R(.2+i*.15,C(50+i*130,120,85,70,[PAL[5],PAL[5],PAL[0],PAL[2]][i],[[(n<0?'−':'')+Math.abs(n),32]])+(i<3?T(50+i*130+108,167,34,'&lt;'):''))).join('')+R(.2,T(500,170,22,''))+R(.55,T(600,160,56,'➡️')+T(600,200,17,'makin besar'))+R(.75,C(60,240,680,70,TN[3],[['🐸 Ingat: −1 lebih besar dari −9!',24],['karena −1 lebih dekat ke kanan',17,MU]]))},
+{t:'Himpunan Z',h:()=>H('Himpunan Bilangan Bulat (Z)')+R(.15,`<ellipse cx="400" cy="215" rx="340" ry="118" fill="${TN[2]}" stroke="${INK}" stroke-width="3"/>`+T(170,190,22,'Bulat (Z)')+T(170,232,22,'…, −3, −2, −1'))+R(.4,`<ellipse cx="540" cy="218" rx="190" ry="85" fill="${TN[0]}" stroke="${INK}" stroke-width="3"/>`+T(440,180,20,'Cacah')+T(430,228,28,'0'))+R(.65,`<ellipse cx="590" cy="220" rx="120" ry="55" fill="${TN[3]}" stroke="${INK}" stroke-width="3"/>`+T(590,208,20,'Asli')+T(590,238,24,'1, 2, 3, …'))+R(.9,T(400,360,19,'Z = {…, −2, −1, 0, 1, 2, …}'))},
+{t:'Kuis singkat',h:()=>H('📝 Kuis singkat')+[['1. Bilangan −7 termasuk jenis apa?','Bulat negatif ❄️',5],['2. Mana lebih besar: −3 atau −8?','−3 ✅',2],['3. Lawan dari 9 adalah …','−9 🪞',3]].map((q,i)=>R([.08,.38,.7][i],C(30,95+i*84,470,66,'#fff',[[q[0],18]]))+R([.25,.58,.88][i],C(520,95+i*84,250,66,PAL[q[2]],[[q[1],20]]))).join('')+R(.9,T(400,355,20,'Sudah benar semua? Hebat! 🎉'))},
+{t:'Kesimpulan',h:()=>H('Kesimpulan')+R(.12,C(40,90,720,52,PAL[0],[['Bilangan bulat = bilangan utuh tanpa pecahan',21]]))+[['☀️','Positif'],['🍩','Nol'],['❄️','Negatif']].map((c,i)=>R(.3+i*.12,C(40+i*250,160,220,84,TN[i*2],[[`${c[0]} ${c[1]}`,26]]))).join('')+R(.7,T(400,280,20,'Makin ke kanan, makin besar ➡️'))+R(.85,C(120,300,560,56,PAL[3],[['Terima kasih! Dadah dari Kodi 🐸👋',24]]))}
+];
+const $=s=>document.querySelector(s),SY=window.speechSynthesis;
+let i=0,play=false,vt=0,last=0,fin=false,SN=[],LW=[],LS=1,ci=-1,ended=false,U=null,tk=0;
+$('#dots').innerHTML=SC.map((s,k)=>`<button aria-label="${s.t}" title="${s.t}">${k+1}</button>`).join('');
+const dots=[...document.querySelectorAll('#dots button')];
+dots.forEach((b,k)=>b.onclick=()=>{fin=false;$('#go').style.display='none';load(k,true)});
+function say(){
+  if(!SY)return;SY.cancel();const my=++tk;ended=false;
+  U=new SpeechSynthesisUtterance(X[i].replace('2423280007','2 4 2 3 2 8 0 0 0 7').replace(/\bIT\b/g,'ai ti'));U.lang='id-ID';U.rate=1.05;U.pitch=1.2;U.volume=1;
+  const ids=SY.getVoices().filter(v=>/^id/i.test(v.lang)),v=ids.find(v=>/gadis|damayanti|female|wanita|perempuan|google/i.test(v.name))||ids.find(v=>!/ardi|male|pria|rizki/i.test(v.name))||ids[0];if(v)U.voice=v;
+  U.onend=U.onerror=()=>{if(my==tk)ended=true};
+  SY.speak(U);
+}
+function load(k,go){
+  i=k;vt=0;ci=-1;ended=false;tk++;if(SY)SY.cancel();const S=SC[k];
+  $('#sc').innerHTML=`<svg viewBox="0 0 800 450">${BG}${S.h()}</svg>`;
+  SN=X[k].split(/(?<=[.?!])\s+/);LW=SN.map(s=>s.length);LS=LW.reduce((a,b)=>a+b);
+  dots.forEach((b,j)=>b.classList.toggle('on',j==k));
+  $('#lab').textContent=`${k+1}/${N} · ${S.t}`;
+  upd(0);if(go)setPlay(true);
+}
+function setPlay(v){
+  play=v;$('#pp').textContent=v?'⏸':'▶';
+  if(!SY)return;
+  if(v){if(SY.paused&&SY.speaking)SY.resume();else if(!SY.speaking)say()}else SY.pause();
+}
+function upd(p){
+  document.querySelectorAll('.r').forEach(e=>e.classList.toggle('on',p>=+e.dataset.at));
+  let c=0,idx=SN.length-1;
+  for(let k=0;k<SN.length;k++){if(p<(c+LW[k])/LS){idx=k;break}c+=LW[k]}
+  if(idx!==ci){ci=idx;$('#sub').textContent=SN[idx]}
+  let b=0;for(let k=0;k<i;k++)b+=D[k];
+  $('#bar i').style.width=((b+p*D[i])/TOT*100)+'%';
+}
+function next(){
+  if(i<N-1)load(i+1,true);else{setPlay(false);fin=true;$('#go').textContent='↻ Ulangi';$('#go').style.display=''}
+}
+function tick(ts){
+  const dt=Math.min(.2,(ts-last)/1000);last=ts;
+  if(play){
+    vt+=dt;const p=Math.min(1,vt/D[i]);upd(p);
+    const speaking=SY&&(SY.speaking||SY.pending)&&!ended;
+    if(p>=1&&!speaking&&(vt>D[i]+.3))next();
+    else if(p>=1&&speaking&&vt>D[i]+25)next();
+  }
+  requestAnimationFrame(tick);
+}
+$('#go').onclick=()=>{$('#go').style.display='none';if(fin){fin=false;load(0,true)}else setPlay(true)};
+$('#pp').onclick=()=>{if($('#go').style.display!=='none')return $('#go').click();setPlay(!play)};
+$('#pv').onclick=()=>{fin=false;$('#go').style.display='none';load(Math.max(0,i-1),play)};
+$('#nx').onclick=()=>{fin=false;$('#go').style.display='none';load(Math.min(N-1,i+1),play)};
+if(SY)SY.onvoiceschanged=()=>{};
+load(0,false);requestAnimationFrame(tick);
+</script></body></html>
